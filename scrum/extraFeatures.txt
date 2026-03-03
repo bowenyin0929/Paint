@@ -1,0 +1,98 @@
+--------------------------------------------------------------------------------
+FeatureName: File menu buttons
+
+Description:
+	Two file menu buttons:
+	    New: Opens a blank canvas
+        Exit: Closes the application.
+
+Reference:
+	US4.012
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+FeatureName: Undo/redo
+
+Description:
+	Ability to undo/redo using menu options at the top of the screen.
+
+Reference:
+	US4.013
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+FeatureName: Polyline draw mode
+
+Description:
+	Ability to draw polylines on the canvas.
+
+Reference:
+	US3.010
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+FeatureName: Polyline types
+
+Description:
+	A dropdown that allows you to change the type of polyline that is being drawn.
+	The options include dotted, dashed, arrow and straight.
+
+Reference:
+	US4.014
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+FeatureName: Heart draw mode
+
+Description:
+	Ability to draw hearts on the canvas.
+
+Reference:
+	US3.011
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+FeatureName: Line thickness selector
+
+Description:
+	A slider that allows you to change the thickness of a shapes outline, polyline
+	or a squiggle.
+
+Reference:
+	US3.007
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+FeatureName: Colour selector
+
+Description:
+	A button that opens a panel that allows you to change the colour of shapes/lines.
+
+Reference:
+	US3.005
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+FeatureName: Fill style selector
+
+Description:
+	Two buttons that decide whether a shape is outlined or filled.
+
+Reference:
+	US3.006
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+FeatureName: Textbox draw mode
+
+Description:
+	Ability to create text boxes on the screen that are different colours.
+
+Reference:
+	US4.015
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+FeatureName: Accessibility Feature: Keyboard Shortcuts
+
+Description:
+	Ability to use keyboard shortcuts for the following menu options:
+	    Ctrl+N: New
+        Ctrl+E: Exit
+        Ctrl+Z: Undo
+        Ctrl+Y: Redo
+
+Reference:
+	US4.016
+--------------------------------------------------------------------------------

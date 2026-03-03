@@ -1,0 +1,331 @@
+# User Stories/Bugs (add as appropriate), modify at each Sprint Planning Meeting
+# If a USER STORY is large, break it into smaller user stories.
+# For example: Draw Circle was split into two user stories US1.010 and US1.011
+# 
+# For example, the color chooser user story involves: 
+# 1 Color chooser UI (which could be a USER STORY)
+# 2 Implementation of selected color into the drawing stream.
+# 
+# The naming convention is USs.stp s is the sprint number this user story
+# appears in. s is the sprint that introduced the user story, 
+# t is a topic number, and p is the parts that the topic is
+# divided into (for larger user stories).
+#
+# Please change the status of the user story/bug to 
+#     NotStarted,InProgress, Incomplete,Complete
+# as appropriate.
+
+
+# COMPLETED USER STORIES/BUGS BELOW ###########################################
+--------------------------------------------------------------------------
+TYPE     : USER STORY US1.001 : rosenbl6 : Complete
+NAME     : Draw Circle
+PRIORITY : 1
+ESTIMATE : 2 hours ACTUAL : 2 hours
+AS A     : user
+I WANT   : To click the center of the circle, drag, and release to specify
+           a circle to be drawn in the current style.
+SO THAT  : I can add circles to my canvas
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : USER STORY US1.003 : goshalia : Done
+NAME     : Draw Rectangle
+PRIORITY : 2
+ESTIMATE : 1 day   ACTUAL : 1 day
+AS A     : user
+I WANT   : To click on one corner of a rectangle, drag, and release to
+		   specify two corners of a rectangle to be drawn in the current style.
+SO THAT  : I can add rectangles to my canvas
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : USER STORY US1.004 : goshalia : Done
+NAME     : Draw Rectangle Feedback
+PRIORITY : 2
+ESTIMATE : 1 day    ACTUAL : 1 day
+AS A     : user
+I WANT   : Similarly to Draw Circle Feedback, display the rectangle in mid construction.
+SO THAT  : I can see the rectangle I am about to build on release of the mouse button.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : BUG BUG1.002 : goshalia : Done
+NAME     : Drawing selection mode not indicated
+PRIORITY : 1
+ESTIMATE : 1 hour    ACTUAL : 1 hour
+ISSUE    : Currently, you can't tell which mode "Circle", "Rectangle", ...
+           is currently selected. Is there a way
+           to highlight the currently selected mode?
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : BUG BUG1.001 : huan4374 : Done
+NAME     : Icons instead of text for drawing mode selection
+PRIORITY : 1
+ESTIMATE : (1 hour, 2 hours, 4 hours, 1 day, 2 days, 4 days)    ACTUAL :
+ISSUE    : Would be nice to have icons instead of "Circle", "Rectangle", ...
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : BUG BUG1.005 : huan4374 : Done
+NAME     : Squiggle is broken
+PRIORITY : 1
+ESTIMATE : 2 hours    ACTUAL : 1 day
+ISSUE    : Squiggles are connected to each other by a straight line. Each drag
+		   of the mouse should be a separate squiggle. Possibly
+           the issue is with the representation of the squiggles in the Model.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : BUG BUG1.006 : yinbo2 : Done
+NAME     : Circle drawing is broken
+PRIORITY : 1
+ESTIMATE : (1 hour, 2 hours, 4 hours, 1 day, 2 days, 4 days)    ACTUAL :
+ISSUE    : The first click should specify the center of the circle, with
+           a drag for the radius. This is not the case in the current
+           implementation.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : USER STORY US1.002 : yinbo2 : Done
+NAME     : Draw Circle Feedback
+PRIORITY : 2
+ESTIMATE : (1 hour, 2 hours, 4 hours, 1 day, 2 days, 4 days)    ACTUAL :
+AS A     : user
+I WANT   : As a user is specifying a Circle, during the drag, a 'current'
+           circle should be on display. As the user drags, the 'current'
+           circle changes in real time so that a circle is drawn with
+           centre at users initial circle click, with radius out to
+           the current dragged mouse position.
+SO THAT  : I can see the circle I am about to build on release of the mouse
+           button.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : BUG BUG2.003 : goshalia : Done
+NAME     : Architecture behind choosing selection mode is poor
+PRIORITY : 3
+ESTIMATE : 1 day    ACTUAL : 1 day
+ISSUE    : Code is not modular and is difficult to expand. Need a better
+           architecture behind selecting a drawing mode, and handling
+           the drawing events. Consider some design patterns here.
+           Refactor ShapeChooserPanel and PaintPanel to get rid of the
+           'if' blocks in the PaintPanel mouse event code.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : BUG US2.010 : huan4374 : Done
+NAME     : Draw Oval
+PRIORITY : 1
+ESTIMATE : 1 day    ACTUAL : 1 Day
+ISSUE    : Click a point, drag and release to draw an oval. The oval should be
+           visible as it's being drawn, similar to US1.004.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : BUG US2.008 : huan4374 : Done
+NAME     : Draw Square
+PRIORITY : 1
+ESTIMATE : 1 day    ACTUAL : 2 Hours
+ISSUE    : Click a point, drag and release draw a square. The square should be
+           visible as it's being drawn, similar to US1.004.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : BUG US2.009 : yinbo2 : Done
+NAME     : Draw Triangle
+PRIORITY : 1
+ESTIMATE : 1 day    ACTUAL :
+ISSUE    : Click a point (this is the top of the triangle), drag and release
+           draw a triangle. The mouse drag up and down should change the height
+           of the triangle and the left and right should change the base. The
+           triangle should be visible as it's being drawn, similar to US1.004.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : BUG BUG3.004 : goshalia : Done
+NAME     : Architecture behind Model is poor
+PRIORITY : 3
+ESTIMATE : 1 day    ACTUAL : 1 day
+ISSUE    : Having a list of different types of drawable things in the
+           model is cumbersome. In fact, it is currently incorrect, with
+           Squiggle's not drawing properly. Need to re-architect the Model
+           so that it is more flexible, and easier to work with.
+           Consider some design patterns, or change of responsibility
+           here.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : BUG BUG3.007 : goshalia : Done
+NAME     : Rectangle cannot be drawn backwards
+PRIORITY : 3
+ESTIMATE : 1 day    ACTUAL : 1 day
+ISSUE    : Currently, rectangle cannot be drawn by dragging the mouse to the
+           top left from the bottom right. This needs to be fixed.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : BUG BUG3.008 : goshalia : Done
+NAME     : Shape layering bug
+PRIORITY : 3
+ESTIMATE : 1 day    ACTUAL : 1 day
+ISSUE    : Currently, when drawing multiple shapes, the layering of the shapes
+           are not in the correct order and appear random. This needs to be fixed
+           so that the most recently drawn shape is at the top.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : USER STORY US3.007 : huan4374 : Done
+NAME     : Line thickness selector
+PRIORITY : 3
+ESTIMATE : (1 hour, 2 hours, 4 hours, 1 day, 2 days, 4 days)    ACTUAL :
+AS A     : user
+I WANT   : To be able to select the current line thickness, to be applied
+           to subsequent shapes. Example:
+           		select fill style outline
+           		selects line thickness 1
+           		mode circle
+           		draw a circle
+           		draw a circle
+           		mode rectangle
+           		draw a rectangle
+           		select line thickness 9
+           		draw a rectangle
+           		draw a rectangle
+           		select mode squiggle
+           		draw a squiggle
+           	results in two thinly outlined circles and a thinly outlined
+           	rectangle as well as two thickly outlined rectangles and a thick squiggle
+SO THAT  :
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : USER STORY US3.010 : huan4374 : Done
+NAME     : Draw Polyline
+PRIORITY : 3
+ESTIMATE : (1 hour, 2 hours, 4 hours, 1 day, 2 days, 4 days)    ACTUAL :
+AS A     : user
+I WANT   : Implement the polyline shape drawing ability. When I left-click,
+           I should be able to put a point down, left-clicking again marks the
+           new spot as a point and draws a line between them. Left-clicking a new
+           spot does the same and connects the line from the last one. Right-clicking
+           stops the polyline. Left-clicking again will start a new polyline, etc.
+SO THAT  :
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : USER STORY US3.005 : yinbo2 : Done
+NAME     : Color selector
+PRIORITY : 3
+ESTIMATE : (1 hour, 2 hours, 4 hours, 1 day, 2 days, 4 days)    ACTUAL :
+AS A     : user
+I WANT   : To be able to select the current drawing color, to be applied
+           to subsequent shapes. Example:
+           		selects color red
+           		mode circle
+           		draw a circle
+           		draw a circle
+           		mode rectangle
+           		draw a rectangle
+           		select color green
+           		draw a rectangle
+           		draw a rectangle
+           		select mode squiggle
+           		draw a squiggle
+           	results in two red circles and a red rectangle as well as
+           	two green rectangles and a green squiggle
+SO THAT  :
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : USER STORY US3.006 : yinbo2 : Done
+NAME     : Fill style selector
+PRIORITY : 3
+ESTIMATE : (1 hour, 2 hours, 4 hours, 1 day, 2 days, 4 days)    ACTUAL :
+AS A     : user
+I WANT   : To be able to select the current drawing style (filled or outline), to be applied
+           to subsequent shapes. Example:
+           		selects fill style solid
+           		mode circle
+           		draw a circle
+           		draw a circle
+           		mode rectangle
+           		draw a rectangle
+           		select fill style outline
+           		draw a rectangle
+           		draw a rectangle
+           		select mode squiggle
+           		draw a squiggle
+           	results in two solid circles and a solid rectangle as well as
+           	two outlined rectangles and a squiggle
+SO THAT  :
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : USER STORY US3.011 : beenudya : Done
+NAME     : Draw Heart
+PRIORITY : 2
+ESTIMATE : 1 day    ACTUAL : 1 day
+AS A     : user
+I WANT   : To be able to select a drawing option that allows me to draw a heart.
+           The heart should be seen while being drawn (similar to US1.004).
+           Dragging the mouse up and down should change the height and dragging
+           left and right should change the width. Also, dragging from the bottom right
+           to the top left should allow the heart to be drawn upside down.
+SO THAT  : A user can draw hearts.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : BUG BUG3.009 : beenudya : Done
+NAME     : Drawing area too small
+PRIORITY : 1
+ESTIMATE : 1 day    ACTUAL : 1 day
+ISSUE    : Currently, the drawing area on the application is not the whole screen
+           and is only 300x300. Change this so the area is drawable based on how
+           the user scales their application on their screen.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : USER STORY US4.012 : goshalia : Done
+NAME     : Menu Buttons - File
+PRIORITY : 1
+ESTIMATE : 1 day    ACTUAL : 1 day
+AS A     : user
+I WANT   : To be able to use the File buttons as such:
+                New: Opens a blank canvas
+                Exit: Closes the application.
+SO THAT  : I can quickly use the menu buttons to make basic file options happen.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : USER STORY US4.014 : yinbo2 : Done
+NAME     : Polyline types
+PRIORITY : 1
+ESTIMATE : 1 day    ACTUAL : 1 day
+AS A     : user
+I WANT   : To be able to select between different polyline types
+           (Dotted, dashed, arrow, straight). These types should be accessible
+           through a button next to the Solid/Outline selector. It should be a
+           dropdown menu that has all four types available. Once a polyline is
+           in the process of being drawn, the dropdown menu should be locked until
+           the polyline is finished being drawn. These should be affected by the line
+           thickness slider.
+SO THAT  : There are unique polyline types to draw with.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : USER STORY US4.016 : goshalia : Done
+NAME     : Keyboard Shortcuts
+PRIORITY : 1
+ESTIMATE : 1 day    ACTUAL : 1 day
+AS A     : user
+I WANT   : To add the following keyboard shortcuts for the respective menu options:
+               Ctrl+N: New
+               Ctrl+E: Exit
+               Ctrl+Z: Undo
+               Ctrl+Y: Redo
+SO THAT  : I can use shortcuts to access menu buttons quickly.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : USER STORY US4.015 : beenudya : Done
+NAME     : Textbox Option
+PRIORITY : 1
+ESTIMATE : 1 day    ACTUAL : 1 day
+AS A     : user
+I WANT   : To have a drawing option available that allows me to write text
+           on the screen. The text in a box should change colour based on what colour
+           was selected prior to the text box being made.
+SO THAT  : I can write text on the paint application.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+TYPE     : USER STORY US4.013 : huan4374 : Done
+NAME     : Menu Buttons - Edit
+PRIORITY : 1
+ESTIMATE : 1 day    ACTUAL : 1 day
+AS A     : user
+I WANT   : To be able to use the Edit buttons as such:
+                Undo: Undoes last action.
+                Redo: Redoes last action
+SO THAT  : I can quickly undo and redo actions.
+--------------------------------------------------------------------------
+
+# OMITTED USER STORIES/BUGS BELOW   ###########################################
+

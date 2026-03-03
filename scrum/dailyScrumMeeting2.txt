@@ -1,0 +1,159 @@
+# Fill in, commit and push each day.
+Member name: Bowen.Yin     email:bowen.yin@mail.utoronto.ca     utorid:   yinbo2
+
+Oct 15,2025
+	What I did yesterday:
+	What I will do today:
+	Obstacles I face:
+
+Oct 16,2025
+	What I did yesterday:
+	What I will do today:
+	Obstacles I face:
+
+Oct 17,2025
+	What I did yesterday:
+	What I will do today:
+	Obstacles I face:
+
+Oct 18,2025
+	What I did yesterday:
+	What I will do today:
+	Obstacles I face:
+
+Oct 19,2025
+	What I did yesterday:
+	What I will do today:
+	Obstacles I face:
+
+Oct 20,2025
+	What I did yesterday:
+	What I will do today:
+	Obstacles I face:
+
+Oct 21,2025
+	What I did yesterday:
+	What I will do today:
+	Obstacles I face:
+
+Oct 22,2025
+	What I did yesterday: Completed Bug1.006, US1.001
+	What I will do today:Upload
+	Obstacles I face:There might be one bug in the new uploaded codes, when creating circles everything seems to be fine
+	                  However when then switching to drawing rectangles, the circles seems to shrink.
+
+Oct 23,2025
+	What I did yesterday:
+	What I will do today:
+	Obstacles I face:
+
+Oct 24,2025
+	What I did yesterday:
+	What I will do today:
+	Obstacles I face:
+
+Oct 25,2025
+	What I did yesterday:
+	What I will do today:
+	Obstacles I face:
+
+Oct 26,2025
+	What I did yesterday:
+	What I will do today:
+	Obstacles I face:
+
+Oct 27,2025
+	What I did yesterday:
+	What I will do today:
+	Obstacles I face:
+
+Oct 28,2025
+	What I did yesterday:
+	What I will do today:US2.009
+	Obstacles I face: I was clicking the button however nothing was happening on the panel
+
+Oct 29,2025
+	What I did yesterday:US2.009
+	What I will do today:  Fixed the bug from yesterday, and completed US2.009
+	Obstacles I face: Triangle coordinates was wrong, but I fixed it.
+
+Oct 30,2025
+	What I did yesterday:
+	What I will do today:
+	Obstacles I face:
+
+Oct 31,2025
+	What I did yesterday:
+	What I will do today:
+	Obstacles I face:
+
+Nov 1,2025
+	What I did yesterday:
+	What I will do today:
+	Obstacles I face:
+
+Nov 2,2025
+	What I did yesterday:
+	What I will do today:
+	Obstacles I face:
+
+Nov 3,2025
+	What I did yesterday:
+	What I will do today:
+	Obstacles I face:
+
+Nov 4,2025
+	What I did yesterday:
+	What I will do today:
+	Obstacles I face:
+
+Nov 5,2025
+	What I did yesterday:
+	What I will do today:
+	Obstacles I face:
+
+Nov 6,2025
+	What I did yesterday:
+	What I will do today:
+	Obstacles I face:
+
+Nov 7,2025
+	What I did yesterday:
+	What I will do today:
+	Obstacles I face:
+
+Nov 8,2025
+	What I did yesterday:
+	What I will do today: Complete US4.014
+	Obstacles I face: No Obstacles
+
+Nov 9,2025
+	What I did yesterday:
+	What I will do today: Complete US4.014
+	Obstacles I face: No Obstacles
+
+Nov 10,2025
+	What I did yesterday:
+	What I will do today:
+	Obstacles I face:
+
+Nov 11,2025
+	What I did yesterday:
+	What I will do today:
+	Obstacles I face:
+
+Nov 12,2025
+	What I did yesterday:
+	What I will do today:
+	Obstacles I face:
+
+Nov 13,2025
+	What I did yesterday:
+	What I will do today:
+	Obstacles I face:
+
+Nov 14,2025
+	What I did yesterday:
+	What I will do today:
+	Obstacles I face:
+

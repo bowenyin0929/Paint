@@ -1,0 +1,124 @@
+# Please discuss your architectural decisions below.
+
+High Level Architecture:
+
+	MVC
+	To keep the code simple, a partial MVC was implemented.
+	
+	Model
+	The Model captures enough information to re-draw the sketch of
+	the user.
+	
+	View+Controller
+	There is a View class as well as a few, what we call, view components.
+	The View class containing the BorderPane as well as containing all of its components.
+	View components are meant to be contained in the main View.
+	Examples of view components are PaintPanel and ShapeChooserPanel.
+	
+	The View class, and view components all implements their own controller.
+	For example, the PaintPanel listens to its own MouseEvents.
+	This is instead of separating out the Controller from the View. This choice
+	was made to simplify the code, yet still keep it modular and clear.
+	
+	Each view component can see the containing View as well as the Model
+	as appropriate. This means that each view component can speak to the
+	other view components. An example of this is when the ShapeChooserPanel
+	buttons are clicked, resulting in a mode change in the PaintPanel.
+	
+---------------------------------------------------------------------
+TODO!!! Add in more architecture and discussion. For example, 
+do you do something interesting to fix the association between the 
+ShapeChooser and the PaintPanel? How about the PaintModel, something
+is clearly wrong with it. Can you come up with a better architecture?
+
+In the current architecture, the connection between the ShapeChooserPanel,
+PaintPanel, and PaintModel can be improved for clearer separation. Right now,
+the ShapeChooserPanel updates the drawing mode in the PaintPanel directly
+through the View, which creates coupling between the view components. A stronger
+architectural approach would be to separate the responsibilities of user interaction
+and shape representation by introducing distinct classes such as DrawCircle and
+Circle. Currently, the PaintPanel handles both the logic for drawing and the
+creation of shapes, which tightly couples the drawing mechanics with the shape data.
+Instead, DrawCircle would act as a tool responsible for handling user input, such as
+mouse presses, drags, and releases, to determine the coordinates and dimensions of the
+shape being drawn. Once the drawing is complete, DrawCircle would create a Circle
+object, which would simply represent the geometric and visual properties of the circle,
+like center, radius, color, etc. The PaintModel would then manage these shape objects
+and notify observers when changes occur. This separation of “tool” classes like
+DrawCircle, DrawRectangle, etc. from “shape” classes like Circle, Rectangle, etc. makes
+the code more modular and easier to extend. Then, new drawing tools can be added without
+changing the existing drawing logic, and the PaintModel can remain focused solely on
+maintaining the state of the drawing rather than handling user interaction.
+---------------------------------------------------------------------
+
+DESIGN PATTERNS USED
+	TODO!!! If you introduce a Design Pattern to solve a problem, 
+	discuss it below. Only add design patterns if they simplify and improve
+	the code. I see at least two that would greatly improve code. 
+		
+	Strategy: Similarly to what is written above, this pattern can be applied to
+	manage the different drawing behaviors for each shape. Instead of hardcoding the
+	drawing logic for circles, rectangles, and squiggles directly into the PaintPanel,
+	each drawing mode can be represented by its own strategy class e.g., DrawCircle,
+	DrawRectangle, etc., all implementing a common DrawingStrategy interface with methods
+	like onMousePressed(), onMouseDragged(), and onMouseReleased().
+
+	Command:This pattern could also be introduced to support undo and redo functionality.
+	Each user action (like adding a shape) can be encapsulated as a Command object with execute()
+	and undo() methods, making it simple to maintain an action history.
+
+	Singleton:
+	Composite:
+	Factory:
+	Builder:
+
+	Observer/Observable:This pattern is already being used between the PaintModel and PaintPanel,
+	where the model notifies the view when shapes are added or modified. This ensures that changes
+	to the model are automatically reflected in the view without direct coupling.
+
+	... (any others you find useful) ...
+
+OTHER ARCHITECTURE DISCUSSIONS
+The PaintPanel method should be decoupled from the shape logic. Currently, PaintPanel functions as
+both the controller (handling events) and the view (displaying shapes). To improve design clarity,
+the shape-related logic should be separated into dedicated shape classes that implement a shared
+interface. This approach aligns with the Strategy or Factory design patterns discussed earlier.
+
+UPDATED IN WEEK 4:
+We use a Model–View–Controller architecture to separate concerns between data management, user
+interaction, and visual representation. The Model (PaintModel) is responsible for maintaining the
+state of the drawing application. It stores all the shapes drawn on the canvas, as well as global
+settings such as brush size, fill style, and current color. It also extends Observable, allowing
+it to notify its observers (in this case, the PaintPanel) whenever the model’s state changes.
+This ensures that the user interface always reflects the most recent data without requiring direct
+coupling between the components.
+
+The View is primarily represented by the View class, which builds the user interface using JavaFX
+components. It creates and manages layout containers such as the BorderPane, sets up panels like
+ShapeChooserPanel, ColorPickerPanel, FillStylePanel, and SizeSlider, and connects them with the central
+drawing surface (PaintPanel). The PaintPanel itself acts as the graphical canvas where shapes are
+rendered. It observes the model and redraws all shapes whenever the model changes. The View is therefore
+responsible for presentation and user interaction components, but it doesn’t directly modify the model’s
+data.
+
+The Controller role is shared across event-handling classes and strategies. The View implements
+EventHandler<ActionEvent> to handle menu actions (e.g., New, Exit), while mouse-based interactions
+are handled through Drawing Strategy classes such as DrawRectangle, DrawCircle, etc. These strategy
+classes interpret mouse input and translate it into shape updates or creations in the model. This
+use of the Strategy design pattern allows each shape-drawing mode to encapsulate its own behavior
+for mouse events (onMousePressed, onMouseDragged, onMouseReleased), promoting flexibility and
+extensibility. Adding a new shape requires only defining a new strategy without modifying existing
+code.
+
+The Strategy design pattern is one of the central architectural patterns used in this project. It was
+introduced to handle the different drawing modes (e.g., drawing a rectangle, circle, line, triangle,
+squiggle, etc.) in a clean, extensible, and modular way. Originally, the application used large
+conditional blocks (if or switch statements) inside PaintPanel to determine which shape to draw
+based on a selected mode (e.g., "if mode == RECTANGLE ..."). This approach tightly coupled the drawing
+logic to the UI and made it hard to add new shapes, requiring every new feature to edit the same section
+of code, increasing complexity and the risk of bugs.
+
+Now, each specific shape-drawing mode (like DrawCircle, DrawRectangle, or DrawTriangle) implements
+this interface and provides its own behavior for how the mouse interactions affect shape creation and
+rendering. The PaintPanel doesn’t need to know which shape is currently being drawn, it simply delegates
+all mouse events to the active DrawingStrategy.
